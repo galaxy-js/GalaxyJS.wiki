@@ -77,3 +77,26 @@ setup({
   root: TipicalMessage
 })
 ```
+
+Then instance the registered element in your HTML:
+
+```html
+<html>
+  <head>...</head>
+  <body>
+    <!--
+
+      By default Galaxy takes the class name (hyphenated) of your element definition as tag name.
+      Also you can define a custom tag name by adding the following property to your element definition:
+
+      static get is () {
+        return 'custom-name'
+      }
+
+    -->
+    <tipical-message></tipical-message>
+
+    <script type="module" src="./elements/tipical-message.js"></script>
+  </body>
+</html>
+```
