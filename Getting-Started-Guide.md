@@ -102,7 +102,7 @@ Then instance the registered element in your HTML:
 </html>
 ```
 
-### <a name="">Creating a GalaxyDirective</a>
+### <a name="creating-galaxy-directive">Creating a GalaxyDirective</a>
 
 Directives are provided by Galaxy to share functionalities across (non-)custom elements.
 
