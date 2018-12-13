@@ -4,6 +4,7 @@
 
   1. [Installing](#installing)
   2. [Creating a GalaxyElement](#creating-galaxy-element)
+  3. [Creating a GalaxyDirective](#creating-galaxy-directive)
 
 ### <a name="installing">Installing</a>
 
@@ -33,7 +34,7 @@ This is how you can create a GalaxyElement:
 ```js
 import { setup, html, GalaxyElement } from '<galaxy-cdn>'
 
-class TipicalMessage extends GalaxyElement {
+class TypicalMessage extends GalaxyElement {
 
   /**
    * Template of the element
@@ -74,7 +75,7 @@ class TipicalMessage extends GalaxyElement {
 
 setup({
   // Register main GalaxyElement
-  root: TipicalMessage
+  root: TypicalMessage
 })
 ```
 
@@ -94,9 +95,79 @@ Then instance the registered element in your HTML:
       }
 
     -->
-    <tipical-message></tipical-message>
+    <typical-message></typical-message>
 
     <script type="module" src="./elements/tipical-message.js"></script>
   </body>
 </html>
+```
+
+### <a name="">Creating a GalaxyDirective</a>
+
+Directives are provided by Galaxy to share functionalities across (non-)custom elements.
+
+You can write your own directive (following the example from the [Creating a GalaxyElement](#creating-galaxy-element) section):
+
+```js
+import { GalaxyDirective } from '<galaxy-cdn>'
+
+/**
+ * Directives definitions have a similar syntax of elements definitions
+ */
+class ColoredMessage extends GalaxyDirective {
+
+  /**
+   * Hook called every time this directive gets instantiated
+   */
+  init () {
+    this.colorIndex = 0
+    this.messageEl = document.createElement('span')
+    
+    /**
+     * `$element` is a reference to a DOM element where the directive has been instantiated
+     */
+    this.messageEl.append(this.$element.firstChild)
+    this.$element.prepend(this.messageEl)
+  }
+
+  /**
+   * Hook called every time Galaxy detects data changes and performs render
+   */
+  render () {
+ 
+    /**
+     * `$getter` method allows get the evaluated expression of the directive
+     */
+    const colors = this.$getter()
+    
+    this.$element.style.color = colors[this.colorIndex = (this.colorIndex + 1) % colors.length]
+  }
+}
+```
+
+Now we need to instantiate our directive within a `Galaxy scope` and register it.
+
+```js
+class TypicalMessage extends GalaxyElement {
+  static get template () {
+
+    /**
+     * All directive and element instantiation within a `Galaxy root element` has a `Galaxy scope`
+     */
+    return html`
+      <p colored-message><strong>{{ message }}</strong></p>
+      ...
+    `
+  }
+  ...
+}
+
+setup({
+  root: TypicalMessage,
+ 
+  // Directives registration
+  directives: [
+    ColoredMessage
+  ]
+})
 ```
