@@ -28,7 +28,7 @@ import * as Galaxy from 'https://cdn.jsdelivr.net/gh/LosMaquios/GalaxyJS/dist/ga
 
 The main power of Galaxy is based on [Custom Elements](https://developer.mozilla.org/es/docs/Web/Web_Components/Custom_Elements) which uses practically pure (same as browser's API) to create flexible and powerful customizable elements.
 
-This how you can create a GalaxyElement:
+This is how you can create a GalaxyElement:
 
 ```js
 import { setup, html, GalaxyElement } from '<galaxy-cdn>'
