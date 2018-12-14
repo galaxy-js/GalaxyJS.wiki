@@ -136,7 +136,7 @@ class ColoredMessage extends GalaxyDirective {
   render () {
  
     /**
-     * `$getter` method allows get the evaluated expression of the directive
+     * `$getter` method allows to get the evaluated expression of the directive
      */
     const colors = this.$getter()
     
@@ -155,7 +155,7 @@ class TypicalMessage extends GalaxyElement {
      * All directive and element instantiation within a `Galaxy root element` has a `Galaxy scope`
      */
     return html`
-      <p colored-message><strong>{{ message }}</strong></p>
+      <p colored-message="['yellow', 'blue', 'red']"><strong>{{ message }}</strong></p>
       ...
     `
   }
